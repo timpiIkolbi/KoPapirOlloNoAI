@@ -1,0 +1,30 @@
+.container{
+    text-align: center;
+    color: #19a82c;
+    
+}
+.box{
+    width: 400px;
+    margin: 0 auto;
+    border-radius: 5px;
+    box-shadow: #abfbcb 5px 5px 5px 5px;
+}
+img{
+    width: 100px;
+    border-radius: 5px;
+}
+.kepek{
+    display: flex;
+    justify-content: center;
+}
+p{
+    color: red;
+    text-shadow: 2px 2px 5px red;
+}
+#ko{
+    border: 2px solid red;
+}   
+label{
+    color: black;
+    font-size: 100px;
+}
