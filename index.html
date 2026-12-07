@@ -5,36 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="reg.js"></script>
 </head>
 <body>
-    <div class="container">
+    <div class="container" id="jatszhato">
         <div class="box">
             <h1>Kő - Papír - Olló</h1>
             <h2>Válassz!</h2>
             <div class="kepek">
-                <img id="ko" src="img/ko.png">
-                <img src="img/papir.png">
-                <img src="img/ollo.png">
+                <img id="ko" src="img/ko.png" alt="ko" onclick="ko()">
+                <img src="img/papir.png" alt="papir" onclick="papir()">
+                <img src="img/ollo.png" alt="ollo" onclick="ollo()" >
             </div>
             <h2>Gép választása</h2>
             <div class="kepek">
-                <img src="img/ollo.png">
+                <img id="gepkep" src="img/ollo.png">
             </div>
             
             <h1>Eredmény: Te nyertél!</h1>
             <h3>Te pontod</h3>
-            <p>2</p>
+            <p id="jatekospont">2</p>
             <h3>Gép pontja</h3>
-            <p>8</p>
+            <p id="geppont">8</p>
+            <button id="restart" onclick="restart()">Újrainditás</button>
         </div> 
     </div>
-    <div class="container">
+    <div class="container" >
         <div class="box">
             <h1 id="idk">Regisztráció</h1>
                 <input type="text" name="username" id="username" placeholder="Felhasználónév">
                 <input type="email" name="email" id="email" placeholder="Email cím">
+                <p id="kiiras"></p>
+                <p id="kiiras2"></p>
                 <button id="reggomb" onclick="ellenorzes()">Regisztráció</button>
-            <p id="kiiras"></p>
+            
         </div>
 </body>
 </html>
