@@ -30,20 +30,57 @@ function ellenorzes(){
 let jatekospont = 0;
 let geppont = 0;
 let gepvalaszt = [ko, papir, ollo]
-let randomgep = gepvalaszt[Math.floor(Math.random() * gepvalaszt.length)];
-console.log(randomgep)
+const geprandom = gepvalaszt[Math.floor(Math.random() * gepvalaszt.length)];
 
+function vege(){
+    if(jatekospont==10){
+        document.getElementById("eredmeny").textContent = "Eredmény: " + user
+    }
+}
 function ko(){
-    jatekospont++;
-    document.getElementById("jatekospont").textContent = randomgep;
-}
-function papir()
-{
+    if(geprandom==papir){
+        geppont++;
+        document.getElementById("geppont").textContent = geppont;
+    }
+    if(geprandom==ollo){
+        jatekospont++;
+        document.getElementById("jatekospont").textContent = jatekospont;
+    }
+    else{
 
+    }
 }
-function ollo(){
+function papir(){
+    if(geprandom=ollo){
+        jatekospont++;
+        document.getElementById("jatekospont").textContent = jatekospont;
+        document.getElementById("gepkep").src = "img/ollo.png"
+    }
+    if(geprandom=papir){
+        geppont++;
+        document.getElementById("geppont").textContent = geppont;
+        document.getElementById("gepkep").src = "img/papir.png"
+    }
+    
+    else{
+         document.getElementById("gepkep").src = "img/ko.png"
+    }
     
 }
+function ollo(){
+    if(geprandom==ko){
+        geppont++;
+        document.getElementById("geppont").textContent = geppont;
+    }
+    if(geprandom==papir){
+        jatekospont++;
+        document.getElementById("jatekospont").textContent = jatekospont;
+    }
+    else{
+
+    }
+}
+
 function restart(){
     jatekospont = 0;
     geppont = 0;
