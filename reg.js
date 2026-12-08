@@ -2,89 +2,118 @@
 const gomb = document.getElementById('reggomb')
 const emailEll = /^[^\s@]{3,}@[^\s@]{3,}\.+[^\s@]{2,}$/;
 const userName = /^.{8,20}$/
+let regisztracioSikeres = false;
+
 function ellenorzesEmail(){
-    const email = document.getElementById('email').value;
+    const email = document.getElementById('email').value.trim();
 
     if (emailEll.test(email)){
-        document.getElementById("kiiras2").textContent = "Hibás az email!";
+        return true;
     }
     else{
         document.getElementById("kiiras2").textContent = "Hibás az email!";
+        return false;
     }
 }
 function ellenorzesUser(){
-    const user = document.getElementById('username').value;
+    const user = document.getElementById('username').value.trim();
 
     if (userName.test(user)){
-        document.getElementById("kiiras").textContent = "Helyes felhasználónév!";
+        return true;
     }
     else {
         document.getElementById("kiiras").textContent = "A felhasználónév 8-20 karakter legyen!";
+        return false;
     }
 }
 function ellenorzes(){
-    ellenorzesEmail()
-    ellenorzesUser()
+    const emailSikeres = ellenorzesEmail();
+    const felhasznalonevSikeres = ellenorzesUser();
+    regisztracioSikeres = emailSikeres && felhasznalonevSikeres;
+    if (emailSikeres){
+        document.getElementById("kiiras2").textContent = "";
+    }
+    if (felhasznalonevSikeres){
+        document.getElementById("kiiras").textContent = "";
+    }
+    if (regisztracioSikeres){
+
+        document.getElementById("kiiras").textContent = "Sikeres regisztráció!";
+        document.getElementById("kiiras2").textContent = "";
+
+    }
+}
+function regisztracioValtozott(){
+    regisztracioSikeres = false;
 }
 //Jatek
 let jatekospont = 0;
 let geppont = 0;
-let gepvalaszt = [ko, papir, ollo]
-const geprandom = gepvalaszt[Math.floor(Math.random() * gepvalaszt.length)];
+let jatekVege = false;
+const gepvalaszt = ["ko", "papir", "ollo"];
+const gepkepek = {
+    ko: "img/ko.png",
+    papir: "img/papir.png",
+    ollo: "img/ollo.png"
+};
+
 
 function vege(){
-    if(jatekospont==10){
-        document.getElementById("eredmeny").textContent = "Eredmény: " + user
+    if(jatekospont == 10){
+        const felhasznalonev = document.getElementById("username").value.trim();
+        document.getElementById("eredmeny").textContent = "Eredmény: " + (felhasznalonev) + " nyert!";
+        jatekVege = true;
+    } else if(geppont == 10){
+        document.getElementById("eredmeny").textContent = "Eredmény: A gép nyert!";
+        jatekVege = true;
     }
 }
-function ko(){
-    if(geprandom==papir){
+function jatek(jatekosValasztasa){
+    if (!regisztracioSikeres) {
+        document.getElementById("jatekUzenet").textContent =
+            "A játékhoz előbb regisztrálj sikeresen!";
+        return;
+    }
+
+    if (jatekVege) {
+        return;
+    }
+
+    const geprandom = gepvalaszt[Math.floor(Math.random() * gepvalaszt.length)];
+    document.getElementById("gepkep").src = gepkepek[geprandom];
+    if (geprandom === jatekosValasztasa) {
+        return;
+    }
+    if (
+        (jatekosValasztasa === "ko" && geprandom === "ollo") ||
+        (jatekosValasztasa === "papir" && geprandom === "ko") ||
+        (jatekosValasztasa === "ollo" && geprandom === "papir"))
+        {
+        jatekospont++;
+        document.getElementById("jatekospont").textContent = jatekospont;
+    } else {
         geppont++;
         document.getElementById("geppont").textContent = geppont;
     }
-    if(geprandom==ollo){
-        jatekospont++;
-        document.getElementById("jatekospont").textContent = jatekospont;
-    }
-    else{
+    vege();
+}
 
-    }
+function ko(){
+    jatek("ko");
 }
 function papir(){
-    if(geprandom=ollo){
-        jatekospont++;
-        document.getElementById("jatekospont").textContent = jatekospont;
-        document.getElementById("gepkep").src = "img/ollo.png"
-    }
-    if(geprandom=papir){
-        geppont++;
-        document.getElementById("geppont").textContent = geppont;
-        document.getElementById("gepkep").src = "img/papir.png"
-    }
-    
-    else{
-         document.getElementById("gepkep").src = "img/ko.png"
-    }
-    
+    jatek("papir");
 }
 function ollo(){
-    if(geprandom==ko){
-        geppont++;
-        document.getElementById("geppont").textContent = geppont;
-    }
-    if(geprandom==papir){
-        jatekospont++;
-        document.getElementById("jatekospont").textContent = jatekospont;
-    }
-    else{
-
-    }
+    jatek("ollo");
 }
-
 function restart(){
     jatekospont = 0;
     geppont = 0;
+    jatekVege = false;
     document.getElementById("jatekospont").textContent = "2";
     document.getElementById("geppont").textContent = "8";
+    document.getElementById("gepkep").src = "img/ollo.png";
+    document.getElementById("eredmeny").textContent = "Eredmény:";
 
 }
