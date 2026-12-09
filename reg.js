@@ -40,11 +40,29 @@ function ellenorzes(){
 
         document.getElementById("kiiras").textContent = "Sikeres regisztráció!";
         document.getElementById("kiiras2").textContent = "";
+        tombHozzaadas();
 
     }
 }
 function regisztracioValtozott(){
     regisztracioSikeres = false;
+}
+//Regisztáció eltárolása
+let tomb = [];
+function tombHozzaadas(){
+    
+    const felhasznev = document.getElementById('username').value.trim();
+    const imel = document.getElementById('email').value.trim();
+    if(tomb.some(x => x.email === imel) || tomb.some(x => x.felhasznalonev === felhasznev)){
+        document.getElementById("kiiras").textContent = "ez az email és felhasználónév már használva van";
+    }
+    else{
+        tomb.push({
+        email : imel,
+        felhasznalonev : felhasznev})
+        nyeresszam : 0;
+    }
+  
 }
 //Jatek
 let jatekospont = 0;
@@ -63,6 +81,7 @@ function vege(){
         const felhasznalonev = document.getElementById("username").value.trim();
         document.getElementById("eredmeny").textContent = "Eredmény: " + (felhasznalonev) + " nyert!";
         jatekVege = true;
+        tomb.nyeresszam++;
     } else if(geppont == 10){
         document.getElementById("eredmeny").textContent = "Eredmény: A gép nyert!";
         jatekVege = true;
