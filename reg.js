@@ -70,8 +70,6 @@ function vege(){
 }
 function jatek(jatekosValasztasa){
     if (!regisztracioSikeres) {
-        document.getElementById("jatekUzenet").textContent =
-            "A játékhoz előbb regisztrálj sikeresen!";
         return;
     }
 
@@ -111,8 +109,8 @@ function restart(){
     jatekospont = 0;
     geppont = 0;
     jatekVege = false;
-    document.getElementById("jatekospont").textContent = "2";
-    document.getElementById("geppont").textContent = "8";
+    document.getElementById("jatekospont").textContent = "0";
+    document.getElementById("geppont").textContent = "0";
     document.getElementById("gepkep").src = "img/ollo.png";
     document.getElementById("eredmeny").textContent = "Eredmény:";
 
