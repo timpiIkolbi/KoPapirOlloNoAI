@@ -8,7 +8,7 @@
     <script src="reg.js"></script>
 </head>
 <body>
-    <div class="container" id="jatszhato">
+    <div class="container" id="jatszhato" hidden>
         <div class="box">
             <h1 id="cim">Kő - Papír - Olló</h1>
             <h2>Válassz!</h2>
@@ -28,17 +28,19 @@
             <h3>Gép pontja</h3>
             <p id="geppont">0</p>
             <button id="restart" onclick="restart()">Újrainditás</button>
+            <button id="logout" onclick="logout()">Kijelentkezés</button>
         </div> 
     </div>
-    <div class="container" >
+    <div class="container" id="regisztracio" >
         <div class="box">
             <h1 id="idk">Regisztráció</h1>
                 <input type="text" name="username" id="username" placeholder="Felhasználónév" oninput="regisztracioValtozott()">
                 <input type="email" name="email" id="email" placeholder="Email cím" oninput="regisztracioValtozott()">
                 <p id="kiiras"></p>
                 <p id="kiiras2"></p>
-                <button id="reggomb" onclick="ellenorzes()">Regisztráció</button>
+                <button id="reggomb" onclick="regisztracio()">Regisztráció</button>
+                <button id="bejgomb" onclick="bejelentkezes()">Bejelentkezés</button>
             
-        </div>
+    </div>
 </body>
 </html>
